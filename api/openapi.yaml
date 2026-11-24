@@ -1,0 +1,625 @@
+openapi: 3.1.0
+info:
+  title: EigenField CymaticForge Sandbox - Local In-Process Contracts
+  version: 2.0.0
+  summary: >-
+    Documentation handles for the five in-process TypeScript contracts API-01 to API-05 and the five
+    entities E-01 to E-05. There is no HTTP server; every operation is a synchronous call inside the Lens.
+  description: >-
+    Status Approved v2.0, last updated 2026-11-24. Source of truth for shapes is
+    docs/03-engineering/DATA_MODEL.md and docs/03-engineering/API_SPEC.md; numbers come from
+    .planning/SCIENCE_CONSTANTS.json. Units are centimetres (bench-local unless stated), hertz,
+    seconds of simulation time and radians. Every call returns an ApiResult envelope and never throws.
+    Each operation lists its TypeScript signature (x-typescript) and the libs/eigenfield-core
+    functions it delegates to (x-core-functions).
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+servers:
+  - url: /
+    description: Notional. Calls are in-process TypeScript inside the Lens; no network server exists in the MVP.
+tags:
+  - name: calibration
+    description: API-01, tabletop calibration and Preview Stand-In (E-01).
+  - name: field
+    description: API-02, multipole pucks and streamlines (E-02, E-04).
+  - name: drive
+    description: API-03, drive frequency, instrument, plate modes and grains (E-03, E-04).
+  - name: telemetry
+    description: API-04, LEAF scenario records collected through RunAndCollectLogsTool (E-05).
+  - name: explainer
+    description: API-05, deterministic explainer badge text (E-02, E-03).
+paths:
+  /api/v1/workbench/calibrate:
+    post:
+      operationId: calibrateWorkbench
+      tags: [calibration]
+      summary: API-01 Calibrate the workbench (Stand-In in Preview, WorldQuery on device in v1)
+      description: >-
+        Places EigenFieldRoot at world (0, -35, -95) cm and sets E-01 isCalibrated to true.
+        Idempotent: a second call returns E-01 unchanged with warning W_ALREADY_CALIBRATED.
+      x-typescript: 'CalibrationStandInController.calibrateWorkbench(mode: "STAND_IN" | "WORLD_QUERY"): ApiResult<WorkbenchAnchorState>'
+      x-core-functions: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalibrateRequest'
+            example:
+              calibrationMode: STAND_IN
+      responses:
+        '200':
+          description: ApiResult with E-01. ok is false with E_WORLD_QUERY_UNAVAILABLE when no surface hit exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalibrateResult'
+              example:
+                ok: true
+                data:
+                  anchorId: BENCH_PRIMARY
+                  originCm: [0, -35, -95]
+                  deskCm: [80, 60]
+                  fieldRegionCm: [40, 30]
+                  isCalibrated: true
+                  calibrationMode: STAND_IN
+                warnings: []
+  /api/v1/field/multipoles:
+    put:
+      operationId: updateMultipoleNodes
+      tags: [field]
+      summary: API-02 Update the two pucks (E-02) and retrace streamlines into the ribbon pool (E-04)
+      description: >-
+        Positions are One-Euro filtered before the call. Centres are clamped to the 40 x 30 cm field region
+        and kept at least 4.0 cm apart. Applied at most once per rendered frame.
+      x-typescript: 'EigenFieldSolver.updateMultipoleNodes(nodes: readonly MultipoleEmitterNode[], fieldMode: FieldMode): ApiResult<FieldUpdate>'
+      x-core-functions: [traceStreamlines, probeCurlDiv, fieldAt]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultipoleUpdateRequest'
+            example:
+              fieldMode: E
+              nodes:
+                - nodeId: A
+                  positionLocalCm: [-8, 1, 0]
+                  strength: 1
+                  phaseRad: 0
+                  polarity: SOURCE
+                  isGrabbed: false
+                - nodeId: B
+                  positionLocalCm: [8, 1, 0]
+                  strength: -1
+                  phaseRad: 0
+                  polarity: SINK
+                  isGrabbed: false
+      responses:
+        '200':
+          description: >-
+            ApiResult with streamline count and analytic curl and divergence at the probe. Both are exactly 0
+            for the default layout (curl E is identically 0; divergence terms cancel by symmetry).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FieldUpdateResult'
+              example:
+                ok: true
+                data:
+                  streamlineCount: 32
+                  curlAtProbe: 0
+                  divAtProbe: 0
+                warnings: []
+  /api/v1/cymatics/eigenmode:
+    post:
+      operationId: setDrive
+      tags: [drive]
+      summary: API-03 Set drive frequency and instrument; updates E-03 and the active mesh pool in E-04
+      description: >-
+        Plate band 100-2000 Hz, Tank band 1000-8000 Hz; values outside are clamped with W_FREQUENCY_CLAMPED.
+        Within 2 percent of a plate mode the drive springs to the exact mode frequency (W_DETENT_SNAPPED).
+      x-typescript: 'CymaticMeshGenerator.setDrive(frequencyHz: number, instrument: Instrument, baffleEnabled?: boolean): ApiResult<EigenFieldGridState>'
+      x-core-functions: [snapToDetent, modeAmplitudes, lorentzGain, plateHeight, GrainField.step, GrainField.lockFraction, tankHeight, tankComplexAt]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DriveRequest'
+            example:
+              frequencyHz: 487
+              instrument: CHLADNI_PLATE
+              baffleEnabled: false
+      responses:
+        '200':
+          description: >-
+            ApiResult with E-03 immediately after the call (lockFraction then rises as grains settle).
+            modeAmplitudes (14 Lorentzian gains) is omitted from the example.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriveResult'
+              example:
+                ok: true
+                data:
+                  instrument: CHLADNI_PLATE
+                  fieldMode: E
+                  frequencyHz: 494.5
+                  dominantMode: [2, 3]
+                  qFactor: 60
+                  lockFraction: 0.096
+                  baffleEnabled: false
+                  challenge:
+                    id: 3
+                    stars: 0
+                    elapsedS: 0
+                warnings:
+                  - code: W_DETENT_SNAPPED
+                    detail: 487 Hz is within 2% of (2,3); target 494.5 Hz
+  /api/v1/telemetry/leaf-status:
+    get:
+      operationId: getLeafStatus
+      tags: [telemetry]
+      summary: API-04 Collect the five E-05 records from the Lens Studio console via RunAndCollectLogsTool
+      description: >-
+        Each scenario prints one line starting with "[EIGENFIELD_LEAF] " followed by an E-05 JSON object.
+        Fewer than five lines within waitSeconds gives E_SUITE_INCOMPLETE. Zero values in the example are
+        filled by the run; metric values shown are pass thresholds or design values, not results.
+      x-typescript: 'emitTelemetry(r: LeafScenarioTelemetryRecord): void'
+      x-core-functions: []
+      parameters:
+        - name: suite
+          in: query
+          required: false
+          schema:
+            type: string
+            const: EigenFieldLeafSuite
+            default: EigenFieldLeafSuite
+      responses:
+        '200':
+          description: ApiResult with exactly five E-05 records.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeafStatusResult'
+              example:
+                ok: true
+                data:
+                  suite: EigenFieldLeafSuite
+                  schema: 2
+                  passed: 5
+                  records:
+                    - scenarioId: Scenario1_StandInCalibration
+                      criterionNumber: 1
+                      status: PASSED
+                      durationMs: 0
+                      fpsMin: 0
+                      metric: 0
+                    - scenarioId: Scenario2_MultipoleDragStreamlines
+                      criterionNumber: 2
+                      status: PASSED
+                      durationMs: 0
+                      fpsMin: 0
+                      metric: 0
+                    - scenarioId: Scenario3_ChladniEigenmodeSweep
+                      criterionNumber: 3
+                      status: PASSED
+                      durationMs: 0
+                      fpsMin: 0
+                      metric: 0.92
+                    - scenarioId: Scenario4_VoiceAndButtonParity
+                      criterionNumber: 4
+                      status: PASSED
+                      durationMs: 0
+                      fpsMin: 0
+                      metric: 5
+                    - scenarioId: Scenario5_OutOfFovAudioArrow
+                      criterionNumber: 5
+                      status: PASSED
+                      durationMs: 0
+                      fpsMin: 0
+                      metric: 25
+                warnings: []
+  /api/v1/ai/explain-eigenmode:
+    post:
+      operationId: explainEigenmode
+      tags: [explainer]
+      summary: API-05 Deterministic explainer badge (at most 12 words) from E-03 and E-02 state
+      description: >-
+        Lookup table keyed by instrument, field mode, dominant mode, challenge and stars. Never throws and
+        never waits on a network. v1 may add an optional Remote Service Gateway rephrasing with this table as fallback.
+      x-typescript: 'explain(state: { instrument: Instrument; fieldMode?: FieldMode; dominant?: [number, number]; challenge?: ChallengeId; stars?: number }): string'
+      x-core-functions: [explain]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExplainRequest'
+            example:
+              instrument: CHLADNI_PLATE
+              dominant: [2, 3]
+              challenge: 3
+              stars: 3
+      responses:
+        '200':
+          description: ApiResult with the badge text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExplainResult'
+              example:
+                ok: true
+                data:
+                  text: NODAL LOCK ACHIEVED ★★★
+                  words: 4
+                  source: TABLE
+                warnings: []
+components:
+  schemas:
+    Vec2Cm:
+      type: array
+      items:
+        type: number
+      minItems: 2
+      maxItems: 2
+    Vec3Cm:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    Instrument:
+      type: string
+      enum: [FIELD_LINES, WAVE_TANK, CHLADNI_PLATE]
+    FieldMode:
+      type: string
+      enum: [E, B]
+    ApiWarning:
+      type: object
+      required: [code, detail]
+      properties:
+        code:
+          type: string
+          enum: [W_ALREADY_CALIBRATED, W_POSITION_CLAMPED, W_SEPARATION_ENFORCED, W_FREQUENCY_CLAMPED, W_DETENT_SNAPPED, W_BAFFLE_IGNORED, W_INSTRUMENT_INACTIVE]
+        detail:
+          type: string
+    ApiError:
+      type: object
+      required: [code, detail]
+      properties:
+        code:
+          type: string
+          enum: [E_INVALID_ARGUMENT, E_NON_FINITE, E_NOT_CALIBRATED, E_NODE_COUNT, E_WORLD_QUERY_UNAVAILABLE, E_SUITE_INCOMPLETE, E_COMPILE_FAILED]
+        detail:
+          type: string
+    Warnings:
+      type: array
+      items:
+        $ref: '#/components/schemas/ApiWarning'
+    E01_WorkbenchAnchorState:
+      title: E-01 WorkbenchAnchorState
+      description: Session-only bench anchor. PII class none.
+      type: object
+      required: [anchorId, originCm, deskCm, fieldRegionCm, isCalibrated, calibrationMode]
+      properties:
+        anchorId:
+          type: string
+          const: BENCH_PRIMARY
+        originCm:
+          $ref: '#/components/schemas/Vec3Cm'
+          description: World cm; MVP fixed at (0, -35, -95).
+        deskCm:
+          $ref: '#/components/schemas/Vec2Cm'
+          description: Stand-in desk (80, 60).
+        fieldRegionCm:
+          $ref: '#/components/schemas/Vec2Cm'
+          description: Active field region (40, 30).
+        isCalibrated:
+          type: boolean
+        calibrationMode:
+          type: string
+          enum: [STAND_IN, WORLD_QUERY]
+    E02_MultipoleEmitterNode:
+      title: E-02 MultipoleEmitterNode
+      description: One of exactly two pucks. Session only. PII class none.
+      type: object
+      required: [nodeId, positionLocalCm, strength, phaseRad, polarity, isGrabbed]
+      properties:
+        nodeId:
+          type: string
+          enum: [A, B]
+        positionLocalCm:
+          $ref: '#/components/schemas/Vec3Cm'
+          description: Bench-local cm; centre clamped to |x| <= 20, |z| <= 15; y = 1.0.
+        strength:
+          type: number
+          minimum: -1
+          maximum: 1
+          description: Magnitude 1 in display units; sign equals polarity (SOURCE positive, SINK negative).
+        phaseRad:
+          type: number
+          minimum: 0
+          exclusiveMaximum: 6.283185307179586
+        polarity:
+          type: string
+          enum: [SOURCE, SINK]
+        isGrabbed:
+          type: boolean
+    E03_EigenFieldGridState:
+      title: E-03 EigenFieldGridState
+      description: Active instrument and drive state. Session only. PII class none.
+      type: object
+      required: [instrument, fieldMode, frequencyHz, dominantMode, qFactor, lockFraction, baffleEnabled, challenge]
+      properties:
+        instrument:
+          $ref: '#/components/schemas/Instrument'
+        fieldMode:
+          $ref: '#/components/schemas/FieldMode'
+        frequencyHz:
+          type: number
+          minimum: 100
+          maximum: 8000
+          description: Plate band 100-2000 Hz; Tank band 1000-8000 Hz.
+        dominantMode:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 6
+          minItems: 2
+          maxItems: 2
+          description: One of the 14 plate modes, or [0, 0] when the instrument is not the plate.
+        modeAmplitudes:
+          type: array
+          items:
+            type: number
+            minimum: 0
+            maximum: 1
+          minItems: 14
+          maxItems: 14
+          description: Lorentzian gain per plate mode at Q = 60 (Float32Array(14) in memory).
+        qFactor:
+          type: number
+          const: 60
+        lockFraction:
+          type: number
+          minimum: 0
+          maximum: 1
+        baffleEnabled:
+          type: boolean
+        challenge:
+          type: object
+          required: [id, stars, elapsedS]
+          properties:
+            id:
+              type: integer
+              enum: [0, 1, 2, 3]
+            stars:
+              type: integer
+              minimum: 0
+              maximum: 3
+            elapsedS:
+              type: number
+              minimum: 0
+              maximum: 30
+    E04_StreamlineMeshBuffer:
+      title: E-04 StreamlineMeshBuffer
+      description: >-
+        Pre-allocated mesh pools, stride 7 floats (position 3 + colour 4, 28 bytes per vertex), UInt16 indices.
+        Never serialised at runtime; this schema documents the fixed lengths.
+      type: object
+      required: [ribbonVertexCount, ribbonIndexCount, tankVertexCount, tankIndexCount, plateVertexCount, plateIndexCount, grainVertexCount, grainIndexCount, strideFloats]
+      properties:
+        ribbonVertexCount:
+          type: integer
+          const: 1536
+        ribbonIndexCount:
+          type: integer
+          const: 4416
+        tankVertexCount:
+          type: integer
+          const: 3072
+        tankIndexCount:
+          type: integer
+          const: 17766
+        plateVertexCount:
+          type: integer
+          const: 1024
+        plateIndexCount:
+          type: integer
+          const: 5766
+        grainVertexCount:
+          type: integer
+          const: 2400
+        grainIndexCount:
+          type: integer
+          const: 3600
+        strideFloats:
+          type: integer
+          const: 7
+    E05_LeafScenarioTelemetryRecord:
+      title: E-05 LeafScenarioTelemetryRecord
+      description: One console line per LEAF scenario. PII class none.
+      type: object
+      required: [scenarioId, criterionNumber, status, durationMs, fpsMin, metric]
+      properties:
+        scenarioId:
+          type: string
+          enum:
+            - Scenario1_StandInCalibration
+            - Scenario2_MultipoleDragStreamlines
+            - Scenario3_ChladniEigenmodeSweep
+            - Scenario4_VoiceAndButtonParity
+            - Scenario5_OutOfFovAudioArrow
+        criterionNumber:
+          type: integer
+          minimum: 1
+          maximum: 5
+        status:
+          type: string
+          enum: [PASSED, FAILED]
+        durationMs:
+          type: number
+          minimum: 0
+        fpsMin:
+          type: number
+          minimum: 0
+          description: Lowest Preview frame rate during the scenario; informational (device target is 45 FPS).
+        metric:
+          type: number
+          description: Scenario-specific value; see DATA_MODEL.md section 3.6.
+    CalibrateRequest:
+      type: object
+      required: [calibrationMode]
+      properties:
+        calibrationMode:
+          type: string
+          enum: [STAND_IN, WORLD_QUERY]
+    CalibrateResult:
+      type: object
+      required: [ok, warnings]
+      properties:
+        ok:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/E01_WorkbenchAnchorState'
+        error:
+          $ref: '#/components/schemas/ApiError'
+        warnings:
+          $ref: '#/components/schemas/Warnings'
+    MultipoleUpdateRequest:
+      type: object
+      required: [fieldMode, nodes]
+      properties:
+        fieldMode:
+          $ref: '#/components/schemas/FieldMode'
+        nodes:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            $ref: '#/components/schemas/E02_MultipoleEmitterNode'
+    FieldUpdateResult:
+      type: object
+      required: [ok, warnings]
+      properties:
+        ok:
+          type: boolean
+        data:
+          type: object
+          required: [streamlineCount, curlAtProbe, divAtProbe]
+          properties:
+            streamlineCount:
+              type: integer
+              minimum: 0
+              maximum: 32
+            curlAtProbe:
+              type: number
+            divAtProbe:
+              type: number
+        error:
+          $ref: '#/components/schemas/ApiError'
+        warnings:
+          $ref: '#/components/schemas/Warnings'
+    DriveRequest:
+      type: object
+      required: [frequencyHz, instrument]
+      properties:
+        frequencyHz:
+          type: number
+          description: Any finite value; clamped into the instrument band with a warning.
+        instrument:
+          $ref: '#/components/schemas/Instrument'
+        baffleEnabled:
+          type: boolean
+          default: false
+    DriveResult:
+      type: object
+      required: [ok, warnings]
+      properties:
+        ok:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/E03_EigenFieldGridState'
+        error:
+          $ref: '#/components/schemas/ApiError'
+        warnings:
+          $ref: '#/components/schemas/Warnings'
+    LeafStatusResult:
+      type: object
+      required: [ok, warnings]
+      properties:
+        ok:
+          type: boolean
+        data:
+          type: object
+          required: [suite, schema, passed, records]
+          properties:
+            suite:
+              type: string
+              const: EigenFieldLeafSuite
+            schema:
+              type: integer
+              const: 2
+            passed:
+              type: integer
+              minimum: 0
+              maximum: 5
+            records:
+              type: array
+              minItems: 5
+              maxItems: 5
+              items:
+                $ref: '#/components/schemas/E05_LeafScenarioTelemetryRecord'
+        error:
+          $ref: '#/components/schemas/ApiError'
+        warnings:
+          $ref: '#/components/schemas/Warnings'
+    ExplainRequest:
+      type: object
+      required: [instrument]
+      properties:
+        instrument:
+          $ref: '#/components/schemas/Instrument'
+        fieldMode:
+          $ref: '#/components/schemas/FieldMode'
+        dominant:
+          type: array
+          items:
+            type: integer
+          minItems: 2
+          maxItems: 2
+        challenge:
+          type: integer
+          enum: [1, 2, 3]
+        stars:
+          type: integer
+          minimum: 0
+          maximum: 3
+    ExplainResult:
+      type: object
+      required: [ok, warnings]
+      properties:
+        ok:
+          type: boolean
+        data:
+          type: object
+          required: [text, words, source]
+          properties:
+            text:
+              type: string
+              minLength: 1
+            words:
+              type: integer
+              minimum: 1
+              maximum: 12
+            source:
+              type: string
+              enum: [TABLE, REMOTE_SERVICE_GATEWAY]
+        error:
+          $ref: '#/components/schemas/ApiError'
+        warnings:
+          $ref: '#/components/schemas/Warnings'
