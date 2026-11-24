@@ -1,0 +1,675 @@
+{
+  "schema": "eigenfield.science-constants/v2",
+  "generated_by": "scripts/verify_science.py",
+  "coordinate_system": "Lens Studio world, 1 unit = 1 cm, right-handed, camera looks down -Z; bench centre (0, -35, -95)",
+  "fov": {
+    "usable_table_implied_angles": {
+      "35": {
+        "tall_deg": 21.04,
+        "wide_deg": 37.85
+      },
+      "55": {
+        "tall_deg": 23.62,
+        "wide_deg": 38.12
+      },
+      "110": {
+        "tall_deg": 27.09,
+        "wide_deg": 38.58
+      },
+      "160": {
+        "tall_deg": 26.38,
+        "wide_deg": 38.58
+      }
+    },
+    "design_envelope": {
+      "horizontal_deg": 32.0,
+      "vertical_deg": 26.0,
+      "rule": "design envelope = intersection of the stated (37 tall x 32 wide) and table-implied (~26 tall x ~38 wide) windows"
+    }
+  },
+  "layout": {
+    "virtual_desk_80x60": {
+      "width_cm": 80.0,
+      "depth_cm": 60.0,
+      "h_extent_deg": 57.38,
+      "v_extent_deg": 12.66,
+      "fits_envelope_with_2deg_margin": false
+    },
+    "active_field_region_40x30": {
+      "width_cm": 40.0,
+      "depth_cm": 30.0,
+      "h_extent_deg": 25.85,
+      "v_extent_deg": 5.98,
+      "fits_envelope_with_2deg_margin": true
+    },
+    "chladni_plate_24x24": {
+      "width_cm": 24.0,
+      "depth_cm": 24.0,
+      "h_extent_deg": 15.19,
+      "v_extent_deg": 4.75,
+      "fits_envelope_with_2deg_margin": true
+    },
+    "max_4x3_region_width_cm": 45.5,
+    "gaze_pitch_deg": -20.22,
+    "viewing_distance_cm": 101.24,
+    "calibrate_button_offset_from_gaze_deg": {
+      "h": 0.0,
+      "v": 0.48
+    },
+    "control_deck": {
+      "local_centre_cm": [
+        0.0,
+        1.2,
+        26.71
+      ],
+      "world_centre_cm": [
+        0.0,
+        -33.8,
+        -68.29
+      ],
+      "size_cm": [
+        36.0,
+        7.0
+      ],
+      "tilt_toward_viewer_deg": 20.0,
+      "top_edge_height_cm": 2.39,
+      "sightline_height_at_top_edge_cm": 3.68,
+      "occludes_field": false,
+      "distance_from_eye_cm": 76.2,
+      "angle_below_gaze_deg": 6.11
+    },
+    "out_of_fov_thresholds_deg": {
+      "h": 16.0,
+      "v": 13.0
+    },
+    "reach_note": "bench centre is ~101 cm from the eyes, beyond seated arm reach (~70 cm); pucks are manipulated with far-field ray pinch on device and mouse in Preview"
+  },
+  "chladni": {
+    "plate": {
+      "side_cm": 24.0,
+      "thickness_mm": 1.0,
+      "material": "aluminium (E=69 GPa, nu=0.33, rho=2700 kg/m^3)",
+      "source": "Tuan et al. 2015 [S329]"
+    },
+    "dispersion": {
+      "law": "f = C k^2, k^2 = pi^2 (n^2+m^2)/a^2 (free-edge cosine basis)",
+      "C_empirical_m2_per_s": 0.222,
+      "C_theory_m2_per_s": 0.246,
+      "f_per_unit_s_hz": 38.039
+    },
+    "Q": 60.0,
+    "response": "A(f) = sum over modes of L(f; f_nm, Q) W_nm, L normalised to 1 at resonance",
+    "modes_in_order": [
+      {
+        "n": 1,
+        "m": 2,
+        "s": 5,
+        "f_hz": 190.2,
+        "f_theory_hz": 210.8
+      },
+      {
+        "n": 1,
+        "m": 3,
+        "s": 10,
+        "f_hz": 380.4,
+        "f_theory_hz": 421.6
+      },
+      {
+        "n": 2,
+        "m": 3,
+        "s": 13,
+        "f_hz": 494.5,
+        "f_theory_hz": 548.1
+      },
+      {
+        "n": 1,
+        "m": 4,
+        "s": 17,
+        "f_hz": 646.7,
+        "f_theory_hz": 716.7
+      },
+      {
+        "n": 2,
+        "m": 4,
+        "s": 20,
+        "f_hz": 760.8,
+        "f_theory_hz": 843.2
+      },
+      {
+        "n": 3,
+        "m": 4,
+        "s": 25,
+        "f_hz": 951.0,
+        "f_theory_hz": 1054.0
+      },
+      {
+        "n": 1,
+        "m": 5,
+        "s": 26,
+        "f_hz": 989.0,
+        "f_theory_hz": 1096.1
+      },
+      {
+        "n": 2,
+        "m": 5,
+        "s": 29,
+        "f_hz": 1103.1,
+        "f_theory_hz": 1222.6
+      },
+      {
+        "n": 3,
+        "m": 5,
+        "s": 34,
+        "f_hz": 1293.3,
+        "f_theory_hz": 1433.4
+      },
+      {
+        "n": 1,
+        "m": 6,
+        "s": 37,
+        "f_hz": 1407.4,
+        "f_theory_hz": 1559.9
+      },
+      {
+        "n": 2,
+        "m": 6,
+        "s": 40,
+        "f_hz": 1521.6,
+        "f_theory_hz": 1686.3
+      },
+      {
+        "n": 4,
+        "m": 5,
+        "s": 41,
+        "f_hz": 1559.6,
+        "f_theory_hz": 1728.5
+      },
+      {
+        "n": 3,
+        "m": 6,
+        "s": 45,
+        "f_hz": 1711.8,
+        "f_theory_hz": 1897.1
+      },
+      {
+        "n": 4,
+        "m": 6,
+        "s": 52,
+        "f_hz": 1978.0,
+        "f_theory_hz": 2192.2
+      },
+      {
+        "n": 5,
+        "m": 6,
+        "s": 61,
+        "f_hz": 2320.4,
+        "f_theory_hz": 2571.7
+      }
+    ],
+    "modes_in_slider_range": 14,
+    "hero_mode": {
+      "n": 2,
+      "m": 3,
+      "s": 13,
+      "f_hz": 494.5,
+      "f_theory_hz": 548.1
+    },
+    "octave_identity": "1^2+5^2 = 2(2^2+3^2) so f(1,5) = 2 f(2,3)",
+    "neighbour_resolution": [
+      {
+        "pair": "(1,2)-(1,3)",
+        "gap_hz": 190.2,
+        "half_power_bw_hz": 6.3,
+        "resolved": true
+      },
+      {
+        "pair": "(1,3)-(2,3)",
+        "gap_hz": 114.1,
+        "half_power_bw_hz": 8.2,
+        "resolved": true
+      },
+      {
+        "pair": "(2,3)-(1,4)",
+        "gap_hz": 152.2,
+        "half_power_bw_hz": 10.8,
+        "resolved": true
+      },
+      {
+        "pair": "(1,4)-(2,4)",
+        "gap_hz": 114.1,
+        "half_power_bw_hz": 12.7,
+        "resolved": true
+      },
+      {
+        "pair": "(2,4)-(3,4)",
+        "gap_hz": 190.2,
+        "half_power_bw_hz": 15.8,
+        "resolved": true
+      },
+      {
+        "pair": "(3,4)-(1,5)",
+        "gap_hz": 38.0,
+        "half_power_bw_hz": 16.5,
+        "resolved": true
+      },
+      {
+        "pair": "(1,5)-(2,5)",
+        "gap_hz": 114.1,
+        "half_power_bw_hz": 18.4,
+        "resolved": true
+      },
+      {
+        "pair": "(2,5)-(3,5)",
+        "gap_hz": 190.2,
+        "half_power_bw_hz": 21.6,
+        "resolved": true
+      },
+      {
+        "pair": "(3,5)-(1,6)",
+        "gap_hz": 114.1,
+        "half_power_bw_hz": 23.5,
+        "resolved": true
+      },
+      {
+        "pair": "(1,6)-(2,6)",
+        "gap_hz": 114.2,
+        "half_power_bw_hz": 25.4,
+        "resolved": true
+      },
+      {
+        "pair": "(2,6)-(4,5)",
+        "gap_hz": 38.0,
+        "half_power_bw_hz": 26.0,
+        "resolved": true
+      },
+      {
+        "pair": "(4,5)-(3,6)",
+        "gap_hz": 152.2,
+        "half_power_bw_hz": 28.5,
+        "resolved": true
+      },
+      {
+        "pair": "(3,6)-(4,6)",
+        "gap_hz": 266.2,
+        "half_power_bw_hz": 33.0,
+        "resolved": true
+      }
+    ],
+    "grid": {
+      "vertices": 1024,
+      "spacing_cm": 0.774,
+      "min_samples_per_wavelength": 10.3
+    },
+    "model_caveat": "Ideal cosine-basis eigenfrequencies. Real driven plates show resonant-frequency shifts and mode mixing (Tuan 2015); expect >10% deviation from a physical plate."
+  },
+  "challenge_3_chladni_lock": {
+    "mode": "(2,3)",
+    "frequency_hz": 494.5,
+    "stars": {
+      "1": "lock >= 0.70",
+      "2": "lock >= 0.85",
+      "3": "lock >= 0.92 within 6 s of resonance"
+    },
+    "params": {
+      "particles": 600,
+      "dt_s": 0.016666666666666666,
+      "eta": 0.02,
+      "sigma": 0.01,
+      "delta": 0.1,
+      "seconds": 6.0,
+      "seed": 20261124
+    },
+    "equation": "x_{t+dt} = x_t - eta * A(f)^2 * grad(W^2) * dt + sigma * sqrt(dt) * xi,  xi ~ N(0, I), reflecting walls",
+    "lock_metric": "fraction of particles with |W(u,v)| < delta",
+    "uniform_baseline_fraction": 0.096,
+    "on_resonance_fraction_after_6s": 0.997,
+    "off_resonance_test_hz": 430.2,
+    "off_resonance_amplitude": 0.0684,
+    "off_resonance_fraction_after_6s": 0.11,
+    "physics_note": "Heavy grains (sand, 0.3 mm silica) collect on nodal lines; very fine powders (lycopodium) collect at antinodes because of air currents (Faraday 1831). We model heavy grains."
+  },
+  "wave_tank": {
+    "medium": "air, c = 343 m/s (20 C), true scale",
+    "tank_slider_hz": [
+      1000.0,
+      8000.0
+    ],
+    "plate_slider_hz": [
+      100.0,
+      2000.0
+    ],
+    "wavelengths_cm": {
+      "100": 343.0,
+      "494": 69.36,
+      "1000": 34.3,
+      "1715": 20.0,
+      "3430": 10.0,
+      "8000": 4.29
+    },
+    "grid": {
+      "vertices": 3072,
+      "region_cm": [
+        40,
+        30
+      ],
+      "spacing_cm": 0.635,
+      "samples_per_wavelength_at_8khz": 6.75
+    },
+    "low_frequency_lesson": "below 1 kHz the air wavelength (>= 34.3 cm) is about as long as the 40 cm tank, so the tank band starts at 1 kHz; the plate band (100-2,000 Hz) shows why: at its hero mode the air wavelength is 69.4 cm",
+    "challenge_1_levitation": {
+      "frequency_hz": 1715.0,
+      "wavelength_cm": 20.0,
+      "target_world_cm": [
+        0,
+        -32,
+        -95
+      ],
+      "metric": "R = |p_total(target)| / mean(|p_1|, |p_2|)",
+      "stars": {
+        "1": "R <= 0.50",
+        "2": "R <= 0.25",
+        "3": "R <= 0.10 held for 1.0 s"
+      },
+      "symmetric_antiphase_R": 0.0,
+      "symmetric_inphase_R": 2.0,
+      "two_star_lateral_tolerance_cm": 0.79,
+      "physics_note": "Small dense particles in a standing wave are pushed toward pressure nodes (Gor'kov potential). Real levitators use 40 kHz ultrasound (lambda = 8.6 mm); this is an audible-band analogue, labelled as such in the UI."
+    },
+    "challenge_2_double_slit": {
+      "frequency_hz": 3430.0,
+      "wavelength_cm": 10.0,
+      "slit_centres_local_cm": [
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          6.0,
+          0.0
+        ]
+      ],
+      "slit_separation_cm": 12.0,
+      "collector_angle_deg": 20.0,
+      "collector_radius_cm": 12.0,
+      "three_star_positions_count": 8,
+      "slit_width_cm": 3.0,
+      "collector_local_cm": [
+        4.1,
+        -11.28
+      ],
+      "metric": "S = I(collector) / max I on the R = 12 cm arc, theta in [-60, 60] deg",
+      "stars": {
+        "1": "S >= 0.60",
+        "2": "S >= 0.80",
+        "3": "S >= 0.95"
+      },
+      "default_source_score": 0.115,
+      "winning_source_x_cm_on_z_plus10": [
+        5.25,
+        8.5
+      ],
+      "winning_positions_count": 14,
+      "model": "Huygens-Fresnel: each slit is a secondary point source with the amplitude and phase of the incident wave; baffle reflections ignored (documented simplification)"
+    }
+  },
+  "fields": {
+    "softening_eps_cm": 2.5,
+    "E_model": "E(r) = sum q_k (r - r_k) / (|r - r_k|^2 + eps^2)^(3/2)  (display units, k_e = 1)",
+    "B_model": "B(r) = sum I_k z_hat x (r - r_k) / (|r - r_k|^2 + eps^2)  (line currents normal to the bench, 2D)",
+    "identities": {
+      "curl_E": "0 everywhere (E = -grad phi, phi = sum q/sqrt(r^2+eps^2))",
+      "div_E": "3 q eps^2 / (r^2+eps^2)^(5/2) (Plummer core; ~0 beyond 2 eps)",
+      "div_B": "0 everywhere",
+      "curl_B_z": "2 I eps^2 / (r^2+eps^2)^2 (only inside the softened wire core)"
+    },
+    "numeric_check": {
+      "max_abs_curl_E": 5.286066723231286e-10,
+      "div_numeric": -0.002380909358200246,
+      "div_analytic": -0.002380909324693564
+    },
+    "streamlines": {
+      "max_lines": 32,
+      "rk4_steps": 24,
+      "step_cm": 1.0,
+      "ribbon_vertices": 1536,
+      "relative_radius_error_rk4": 2.2233876480666956e-06,
+      "relative_radius_error_euler": 0.2909944487358058
+    },
+    "paddlewheel_lesson": "In E-field mode the paddlewheel never spins (irrotational); in B-field mode it spins only inside a wire core."
+  },
+  "biomechanics": {
+    "model": "static shoulder torque = g * sum(m_i * horizontal CoM distance), de Leva (1996) segment parameters; T_max = F_max(elbow) * upper-arm length (Tan et al. via Hincapie-Ramos 2014)",
+    "endurance": "ET(s) = 1236.5 / (%MVC - 15)^0.618 - 72.5 for %MVC > 15; unbounded below 15% (Rohmert, as used in Consumed Endurance)",
+    "results": {
+      "male": {
+        "T_max_Nm": 28.62,
+        "tabletop_low_pinch": {
+          "description": "upper arm vertical, elbow 90 deg, forearm horizontal toward the desk",
+          "torque_Nm": 2.9,
+          "pct_mvc": 10.1,
+          "endurance_s": null
+        },
+        "tabletop_reach_30deg": {
+          "description": "shoulder 30 deg flexion, forearm horizontal",
+          "torque_Nm": 6.73,
+          "pct_mvc": 23.5,
+          "endurance_s": 257.0
+        },
+        "midair_eye_level_panel": {
+          "description": "shoulder 90 deg flexion, elbow straight (touching a panel at eye height)",
+          "torque_Nm": 10.55,
+          "pct_mvc": 36.9,
+          "endurance_s": 111.0
+        }
+      },
+      "female": {
+        "T_max_Nm": 23.99,
+        "tabletop_low_pinch": {
+          "description": "upper arm vertical, elbow 90 deg, forearm horizontal toward the desk",
+          "torque_Nm": 2.11,
+          "pct_mvc": 8.8,
+          "endurance_s": null
+        },
+        "tabletop_reach_30deg": {
+          "description": "shoulder 30 deg flexion, forearm horizontal",
+          "torque_Nm": 4.95,
+          "pct_mvc": 20.6,
+          "endurance_s": 352.0
+        },
+        "midair_eye_level_panel": {
+          "description": "shoulder 90 deg flexion, elbow straight (touching a panel at eye height)",
+          "torque_Nm": 7.8,
+          "pct_mvc": 32.5,
+          "endurance_s": 138.0
+        }
+      }
+    },
+    "caveat": "Model estimate for a 50th-percentile adult, not a measurement. The <15% 'unbounded endurance' assumption is contested (VRST 2023 NICE re-examination [S326]); we report %MVC as the primary number."
+  },
+  "one_euro": {
+    "params": {
+      "min_cutoff_hz": 1.2,
+      "beta_per_cm": 0.08,
+      "d_cutoff_hz": 1.0,
+      "units": "position cm, speed cm/s"
+    },
+    "alpha": "alpha = 1 / (1 + tau/Te), tau = 1/(2 pi fc), fc = min_cutoff + beta*|dx/dt|",
+    "lag_table": [
+      {
+        "speed_cm_s": 0.5,
+        "cutoff_hz": 1.24,
+        "tau_ms": 128.4,
+        "steady_lag_cm": 0.06
+      },
+      {
+        "speed_cm_s": 2.0,
+        "cutoff_hz": 1.36,
+        "tau_ms": 117.0,
+        "steady_lag_cm": 0.23
+      },
+      {
+        "speed_cm_s": 10.0,
+        "cutoff_hz": 2.0,
+        "tau_ms": 79.6,
+        "steady_lag_cm": 0.8
+      },
+      {
+        "speed_cm_s": 30.0,
+        "cutoff_hz": 3.6,
+        "tau_ms": 44.2,
+        "steady_lag_cm": 1.33
+      },
+      {
+        "speed_cm_s": 60.0,
+        "cutoff_hz": 6.0,
+        "tau_ms": 26.5,
+        "steady_lag_cm": 1.59
+      },
+      {
+        "speed_cm_s": 100.0,
+        "cutoff_hz": 9.2,
+        "tau_ms": 17.3,
+        "steady_lag_cm": 1.73
+      }
+    ],
+    "rest_gain_at_10hz": 0.119,
+    "note": "A low-pass filter always adds lag; One-Euro trades it against jitter by speed. 'Zero lag' is not a valid claim."
+  },
+  "frame_budget": {
+    "device_target_fps": 45.0,
+    "frame_ms": 22.22,
+    "source": "Lens Studio docs: a SPECS Lens should hold 45 FPS (~22 ms per frame) [S323]",
+    "script_budget_ms": {
+      "input_and_filter": 0.15,
+      "field_lines_rk4": 1.0,
+      "wave_tank_mesh": 1.5,
+      "chladni_plate_and_particles": 1.2,
+      "audio_and_fov_guard": 0.2,
+      "ui_and_challenge_logic": 0.3
+    },
+    "worst_active_instrument_ms": 2.15,
+    "rule": "only one instrument (FIELD LINES, WAVE TANK or CHLADNI PLATE) simulates at a time; budgets are targets to be measured on device, not measured results",
+    "display_nyquist_hz": 22.5,
+    "strobe": {
+      "display_oscillation_hz": 0.75,
+      "why": "a 494.5 Hz oscillation sampled at 45 FPS aliases; the UI shows a stroboscopic slow-motion view and labels it"
+    }
+  },
+  "audio": {
+    "format": {
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "channels": 1,
+      "peak_dbfs": -3.0
+    },
+    "plate_mode_stems": [
+      {
+        "mode": "(1,2)",
+        "f_hz": 190.2,
+        "loop_cycles": 380,
+        "loop_seconds": 1.9979,
+        "file": "Assets/Audio/plate_mode_1_2.wav"
+      },
+      {
+        "mode": "(1,3)",
+        "f_hz": 380.4,
+        "loop_cycles": 761,
+        "loop_seconds": 2.00053,
+        "file": "Assets/Audio/plate_mode_1_3.wav"
+      },
+      {
+        "mode": "(2,3)",
+        "f_hz": 494.5,
+        "loop_cycles": 989,
+        "loop_seconds": 2.0,
+        "file": "Assets/Audio/plate_mode_2_3.wav"
+      },
+      {
+        "mode": "(1,4)",
+        "f_hz": 646.7,
+        "loop_cycles": 1293,
+        "loop_seconds": 1.99938,
+        "file": "Assets/Audio/plate_mode_1_4.wav"
+      },
+      {
+        "mode": "(2,4)",
+        "f_hz": 760.8,
+        "loop_cycles": 1522,
+        "loop_seconds": 2.00053,
+        "file": "Assets/Audio/plate_mode_2_4.wav"
+      },
+      {
+        "mode": "(3,4)",
+        "f_hz": 951.0,
+        "loop_cycles": 1902,
+        "loop_seconds": 2.0,
+        "file": "Assets/Audio/plate_mode_3_4.wav"
+      },
+      {
+        "mode": "(1,5)",
+        "f_hz": 989.0,
+        "loop_cycles": 1978,
+        "loop_seconds": 2.0,
+        "file": "Assets/Audio/plate_mode_1_5.wav"
+      },
+      {
+        "mode": "(2,5)",
+        "f_hz": 1103.1,
+        "loop_cycles": 2206,
+        "loop_seconds": 1.99982,
+        "file": "Assets/Audio/plate_mode_2_5.wav"
+      },
+      {
+        "mode": "(3,5)",
+        "f_hz": 1293.3,
+        "loop_cycles": 2587,
+        "loop_seconds": 2.00031,
+        "file": "Assets/Audio/plate_mode_3_5.wav"
+      },
+      {
+        "mode": "(1,6)",
+        "f_hz": 1407.4,
+        "loop_cycles": 2815,
+        "loop_seconds": 2.00014,
+        "file": "Assets/Audio/plate_mode_1_6.wav"
+      },
+      {
+        "mode": "(2,6)",
+        "f_hz": 1521.6,
+        "loop_cycles": 3043,
+        "loop_seconds": 1.99987,
+        "file": "Assets/Audio/plate_mode_2_6.wav"
+      },
+      {
+        "mode": "(4,5)",
+        "f_hz": 1559.6,
+        "loop_cycles": 3119,
+        "loop_seconds": 1.99987,
+        "file": "Assets/Audio/plate_mode_4_5.wav"
+      },
+      {
+        "mode": "(3,6)",
+        "f_hz": 1711.8,
+        "loop_cycles": 3424,
+        "loop_seconds": 2.00023,
+        "file": "Assets/Audio/plate_mode_3_6.wav"
+      },
+      {
+        "mode": "(4,6)",
+        "f_hz": 1978.0,
+        "loop_cycles": 3956,
+        "loop_seconds": 2.0,
+        "file": "Assets/Audio/plate_mode_4_6.wav"
+      }
+    ],
+    "lock_chord_hz": [
+      494.5,
+      618.1,
+      741.8,
+      989.0
+    ],
+    "lock_chord_ratios": "1 : 5/4 : 3/2 : 2 (just major triad + octave) on the locked mode frequency",
+    "rejected": "Popular 'healing frequency' (Solfeggio-style) sets have no physical basis, and the ratio between their two best-known tones is 11/9, which is not a just interval. The sonification plays the plate's own mode frequencies."
+  },
+  "assertions_failed": []
+}
