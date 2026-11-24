@@ -1,0 +1,10 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Documentation files in `docs/`, `devpost/`, and `.planning/` are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party Lens Studio packages (`InteractionKit.lspkg`, `UIKit.lspkg`,
+`Leaf.lspkg`, `Motion.lspkg`, `Icons.lspkg`, `SimpleVertexBaseColor.lspkg`)
+remain subject to Snap Inc.'s respective Lens Studio terms and licenses.
