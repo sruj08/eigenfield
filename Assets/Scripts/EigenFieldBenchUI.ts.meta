@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/75459bb8-38af-40ac-8b0c-8ee933eac371>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> eeb20b2e-edd7-4956-8994-c33ac7f0fd23
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> eeb20b2e-edd7-4956-8994-c33ac7f0fd23
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 7680d8b8-12f8-4e62-8832-d86fb51dac2e
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/7680d8b8-12f8-4e62-8832-d86fb51dac2e>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: a182ac1b-e1a5-4643-9edc-5f5c51260bac
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    badgeTextSize: false
+    bannerTextSize: false
+    chipTextSize: false
+    honestyTextSize: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - badgeTextSize: !<float> 36.000000
+      chipTextSize: !<float> 30.000000
+      bannerTextSize: !<float> 44.000000
+      honestyTextSize: !<float> 28.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input float badgeTextSize = 36
+    - // @input float chipTextSize = 30
+    - // @input float bannerTextSize = 44
+    - // @input float honestyTextSize = 28

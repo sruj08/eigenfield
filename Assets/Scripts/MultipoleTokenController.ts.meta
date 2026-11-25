@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/1090c2a0-8515-437b-a64d-88f0aac740df>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c0090716-2f1f-4057-9caa-b372d8f2afcd
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c0090716-2f1f-4057-9caa-b372d8f2afcd
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 4f3a9653-ddbf-4742-b17f-a7d962c95ff4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/4f3a9653-ddbf-4742-b17f-a7d962c95ff4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: b50fb157-9bf1-49d4-bf2e-d84da5ff0a62
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    benchUI: false
+    pinchClickAudio: false
+    showBiomechChip: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - showBiomechChip: true
+      benchUI: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      pinchClickAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool showBiomechChip = true
+    - // @input AssignableType_1 benchUI
+    - // @input Component.AudioComponent pinchClickAudio
