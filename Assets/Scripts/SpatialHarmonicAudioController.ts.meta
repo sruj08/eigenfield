@@ -1,0 +1,71 @@
+- !<AssetImportMetadata/928fd86c-b9ea-4b92-9ac8-a48f7882e1ba>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 377b7ef3-f023-4afe-ab4f-ca582dbfbdec
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 377b7ef3-f023-4afe-ab4f-ca582dbfbdec
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b573ec26-657b-44da-8e9d-cb4184ba377f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b573ec26-657b-44da-8e9d-cb4184ba377f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 449266b9-e528-4f73-bc9b-0cd2b7f08e77
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    arrowDistanceCm: false
+    arrowSizeCm: false
+    masterVolume: false
+    materialSource: false
+    maxVoices: false
+    outOfFovArrow: false
+    plateAnchor: false
+    tokenA: false
+    tokenB: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - tokenA: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      tokenB: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      outOfFovArrow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      plateAnchor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      materialSource: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      masterVolume: 0.600000
+      maxVoices: !<float> 4.000000
+      arrowDistanceCm: !<float> 80.000000
+      arrowSizeCm: !<float> 2.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject tokenA {"hint":"Puck A; resolved by the name MultipoleToken_A when empty"}'
+    - '// @input SceneObject tokenB {"hint":"Puck B; resolved by the name MultipoleToken_B when empty"}'
+    - '// @input SceneObject outOfFovArrow {"hint":"Small amber chevron shown at the view edge; resolved by the name OutOfFovArrow when empty"}'
+    - '// @input SceneObject plateAnchor {"hint":"Where the plate voices and lock chord are emitted; resolved by the name CymaticPlateContainer when empty"}'
+    - '// @input SceneObject materialSource {"hint":"Object whose RenderMeshVisual material the chevron reuses; resolved by the name FieldMeshContainer when empty"}'
+    - '// @input float masterVolume = 0.6 {"hint":"Master gain of the plate voices, 0 to 1"}'
+    - '// @input float maxVoices = 4 {"hint":"Maximum plate voices sounding at once"}'
+    - '// @input float arrowDistanceCm = 80 {"hint":"Chevron distance from the eyes in cm"}'
+    - '// @input float arrowSizeCm = 2 {"hint":"Chevron length in cm"}'
