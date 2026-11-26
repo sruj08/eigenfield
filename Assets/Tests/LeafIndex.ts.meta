@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/c93644c0-bed2-4e2b-8ed5-247136d28933>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5ac75ed1-e8ed-4e37-8f9f-ca0a6404902a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5ac75ed1-e8ed-4e37-8f9f-ca0a6404902a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1b4b1348-f6a3-4f89-9747-351adf347df3
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1b4b1348-f6a3-4f89-9747-351adf347df3>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4aece0e4-1bd3-4814-b81b-9d6de6396e14
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    autoRunOnStart: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - autoRunOnStart: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input bool autoRunOnStart {"hint":"Auto-run all 5 LEAF scenarios on boot (keep false for interactive demo/recording)"}'
