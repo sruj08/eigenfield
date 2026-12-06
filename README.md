@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/xhyJdj_c_ME"><img src="https://img.shields.io/badge/YouTube-Watch_Demo-0F131A?style=flat-square&logo=youtube&logoColor=FF3355&labelColor=1B222C" alt="Watch Demo on YouTube" /></a>
   <a href="https://sruj08.github.io/eigenfield/"><img src="https://img.shields.io/badge/Live_Web_Twin-Launch-0F131A?style=flat-square&labelColor=1B222C" alt="Live Web Twin" /></a>
   <img src="https://img.shields.io/badge/Lens_Studio-5.25%2B_%7C_SPECS_27-0F131A?style=flat-square&labelColor=1B222C" alt="Lens Studio 5.25+ SPECS 27" />
   <img src="https://img.shields.io/badge/Packages-IK_4.0_%7C_UIKit_4.0_%7C_LEAF_4.0-0F131A?style=flat-square&labelColor=1B222C" alt="Packages 4.0" />
@@ -23,6 +24,24 @@ Two luminous 4.0 cm multipole pucks on a true-scale virtual desk drive three cou
 3. **Chladni Plate (`M-02`)**: Modeled on the `240 mm x 1 mm` aluminium plate of Tuan et al. (2015) across 14 modes in `100-2,000 Hz`, snapping onto hero mode `(2,3) = 494.5 Hz` (`±2%` spring detent) while 600 Langevin sand grains lock onto emerald nodal lines.
 
 Every 3D mesh is synthesized procedurally at runtime with `MeshBuilder` (`SimpleVertexBaseColor.lspkg`), every physical constant is verified by `scripts/verify_science.py` against `.planning/SCIENCE_CONSTANTS.json`, and the exact same zero-dependency TypeScript solver (`libs/eigenfield-core`) powers both the Lens Studio runtime (`Assets/Scripts/core/`) and the [live browser digital twin](https://sruj08.github.io/eigenfield/).
+
+---
+
+## Demo Video (Lens Studio 5.25 Interactive Preview)
+
+<p align="center">
+  <a href="https://youtu.be/xhyJdj_c_ME">
+    <img src="docs/media/eigenfield-youtube-card.png" alt="Watch the EigenField CymaticForge Demo Video on YouTube" width="90%" />
+  </a>
+  <br />
+  <sub>
+    <strong><a href="https://youtu.be/xhyJdj_c_ME">Watch the 2:47 Launch &amp; Lens Studio 5.25 Preview Demo on YouTube</a></strong>
+    &nbsp;|&nbsp;
+    <a href="https://sruj08.github.io/eigenfield/">Try Live Web Digital Twin</a>
+  </sub>
+</p>
+
+> Direct link: https://youtu.be/xhyJdj_c_ME
 
 ---
 

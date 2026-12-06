@@ -200,6 +200,22 @@ export function App() {
             <span>32° × 26° frame</span>
           </button>
 
+          <a
+            className="topbar-link"
+            data-testid="youtube-link"
+            href="https://youtu.be/xhyJdj_c_ME"
+            target="_blank"
+            rel="noreferrer"
+            title="Watch 2:47 Launch & Lens Studio Demo on YouTube"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="4.2" fill="#FF3355" />
+              <path d="M10 9.2L15.6 12L10 14.8V9.2Z" fill="#FFFFFF" />
+            </svg>
+            <span>Demo</span>
+            <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+
           <a className="topbar-link" href="https://github.com/sruj08/eigenfield" target="_blank" rel="noreferrer">
             <span>GitHub</span>
             <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />

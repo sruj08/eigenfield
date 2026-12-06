@@ -22,6 +22,7 @@ describe("App chrome", () => {
       "Browser twin - physics identical, not the SPECS experience",
     );
     expect(screen.getByTestId("waveguide-toggle")).toBeTruthy();
+    expect(screen.getByTestId("youtube-link").getAttribute("href")).toBe("https://youtu.be/xhyJdj_c_ME");
     expect(screen.queryByTestId("waveguide-frame")).toBeNull();
   });
 });
