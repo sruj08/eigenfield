@@ -1,0 +1,134 @@
+# EigenField CymaticForge Sandbox - Repository CI
+# Lens Studio, CLAD, MCP, and LEAF verification logs are stored in docs/verification/leaf-5of5.txt.
+name: EigenField CI
+
+on:
+  push:
+    branches: ["main", "master"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  science-ledger:
+    name: Science ledger & static audits
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
+
+      - name: Recompute ledger and assert 0 failed assertions
+        run: python -B scripts/verify_science.py
+
+      - name: Lifecycle (R-03) and F-06 audio static audits
+        run: |
+          python -B scripts/audit_lifecycle.py
+          python -B tools/check_f06_static.py
+
+  core-tests:
+    name: eigenfield-core golden tests (Vitest + tsc)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        working-directory: libs/eigenfield-core
+        run: npm install --no-audit --no-fund
+
+      - name: Run Vitest & typecheck
+        working-directory: libs/eigenfield-core
+        run: |
+          npx vitest run
+          npx tsc --noEmit
+
+  web-simulator:
+    name: Web digital twin (build + Vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install, build, and test
+        working-directory: apps/web-simulator
+        run: |
+          npm ci
+          npm run build
+          npm test
+
+  docs-hygiene:
+    name: Docs hygiene (null bytes, unowned placeholders)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Scan docs/, devpost/ and .planning/
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import pathlib, re, sys
+          marker = re.compile(r"\bTB[D]\b")
+          owned = re.compile(r"(?i)owner\s*[:=]")
+          problems = []
+          scanned = 0
+          for top in ("docs", "devpost", ".planning"):
+              root = pathlib.Path(top)
+              if not root.is_dir():
+                  continue
+              for path in sorted(p for p in root.rglob("*") if p.is_file()):
+                  if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".pdf", ".wav"}:
+                      continue
+                  raw = path.read_bytes()
+                  scanned += 1
+                  if b"\x00" in raw:
+                      problems.append(f"{path}: contains a null byte")
+                      continue
+                  if path.suffix.lower() != ".md":
+                      continue
+                  text = raw.decode("utf-8", errors="replace")
+                  for number, line in enumerate(text.splitlines(), start=1):
+                      if marker.search(line) and not owned.search(line):
+                          problems.append(f"{path}:{number}: placeholder without 'Owner:' -> {line.strip()[:100]}")
+          for problem in problems:
+              print(f"::error::{problem}")
+          print(f"Scanned {scanned} files; {len(problems)} problem(s).")
+          sys.exit(1 if problems else 0)
+          PY
